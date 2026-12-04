@@ -88,6 +88,9 @@ a{color:inherit}
 .has3d .letter{display:none}
 .big{font-size:clamp(30px,4.6vw,60px);color:var(--sal);max-width:19ch;margin-inline:auto}
 .big strong{font-weight:900}
+.pnames{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 12px;max-width:900px;margin:28px auto 0;padding:0}
+.pnames a{display:inline-block;padding:10px 18px;border-radius:999px;border:1px solid rgba(170,167,248,.45);background:rgba(26,23,23,.6);color:var(--lav);text-decoration:none;font-stretch:115%;font-weight:700;font-size:clamp(15px,1.4vw,18px);letter-spacing:-.01em;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:color .2s,border-color .2s,box-shadow .2s}
+.pnames a:hover{color:#fff;border-color:var(--sal);box-shadow:0 0 18px rgba(244,148,139,.35)}
 .sub{margin:20px auto 0;max-width:46ch;color:var(--sal2);font-size:clamp(17px,1.6vw,21px)}
 .work{display:grid;gap:28px clamp(28px,4vw,64px);grid-template-areas:"h" "s" "l"}
 .whead{grid-area:h}
@@ -244,7 +247,8 @@ a{color:inherit}
     <div class="bgl" data-d="-40" data-s="-.25" aria-hidden="true"><div class="halo hC"></div><div class="halo hD"></div></div>
     <canvas class="s3d" id="stat3d" data-d="22" data-s=".08" aria-hidden="true"></canvas>
     <div class="wrap">
-      <h2 class="d big"><strong>7 projects</strong>, from voice agents for GP surgeries to a grocery shop in Bangladesh</h2>
+      <h2 class="d big"><strong>7 projects</strong></h2>
+      <ul class="pnames" id="pnames"></ul>
       <p class="sub">Built with Python, Playwright, JavaScript, LLM APIs, MCP and n8n. Here's what each one does.</p>
     </div>
   </section>
@@ -347,6 +351,9 @@ const play='<svg class="play" viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z" fill
 const eq='<svg class="eq" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="5" width="4" height="15"/><rect x="10" y="13" width="4" height="7"/><rect x="17" y="9" width="4" height="11"/></svg>';
 const rank=document.getElementById('rank');
 rank.innerHTML=P.map((p,i)=>`<li><button class="row" type="button" data-i="${i}" aria-expanded="false"><span class="num">${i+1}</span><span class="ttl">${p.t.replace('&','&amp;')}</span><span class="ico">${play}${eq}</span></button><div class="more"><p>${p.d}</p>${p.pts?`<ul class="pts">${p.pts.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<div class="meta"><span><b>Built with</b>${p.stack}</span><span><b>When</b>${p.yr}</span></div><ul class="tags">${p.tags.map(t=>`<li>${t}</li>`).join('')}</ul></div></li>`).join('');
+const pn=document.getElementById('pnames');
+pn.innerHTML=P.map((p,i)=>`<li><a href="#work" data-i="${i}">${p.t.replace('&','&amp;')}</a></li>`).join('');
+pn.addEventListener('click',e=>{const a=e.target.closest('a');if(a)set(+a.dataset.i,true)});
 const lis=[...rank.children],art=document.getElementById('art'),letter=document.getElementById('letter');
 let A=0,onSet=null;
 const set=(i,anim)=>{
