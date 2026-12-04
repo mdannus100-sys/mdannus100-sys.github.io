@@ -249,7 +249,7 @@ a{color:inherit}
     <div class="wrap">
       <h2 class="d big"><strong>7 projects</strong></h2>
       <ul class="pnames" id="pnames"></ul>
-      <p class="sub">Built with Python, Playwright, JavaScript, LLM APIs, MCP and n8n. Here's what each one does.</p>
+      <p class="sub">Built with Python, Playwright, JavaScript, LLM APIs and MCP. Here's what each one does.</p>
     </div>
   </section>
 
@@ -340,7 +340,7 @@ const reduce=false;let still=false;
 
 const P=[
   {t:'NHS GP Voice Assistant',k:'ring',x:50,y:22,f:'Agentic voice AI',yr:'2026 to now',stack:'Voice AI, MCP, LLM agents',d:'A voice agent for GP practices that handles three call types, booking, cancelling and answering questions, with no receptionist. One shared MCP layer finds free slots at other GP surgeries, and every urgent call goes straight to real GP staff for patient safety. The prototype is tested on synthetic data.',tags:['Voice AI','MCP','LLM agents','Claude Code']},
-  {t:'Missed-Call Booker',k:'swirl',x:40,y:0,f:'Booking automation',yr:'2026 to now',stack:'n8n, Twilio, LLM API',d:'Turns missed calls into bookings with zero staff input by linking Twilio SMS, an LLM agent and Google Calendar. Four n8n workflows cover intake, chat, follow-up and reporting, with the LLM qualifying each lead. A 30-day restaurant pilot logs every lead in Google Sheets to measure after-hours bookings.',tags:['n8n','Twilio','LLM API','Google Calendar','Google Sheets']},
+  {t:'Missed-Call Booker',k:'swirl',x:40,y:0,f:'Booking automation',yr:'2026 to now',stack:'MCP, Twilio, LLM API',d:'Turns missed calls into bookings with zero staff input by linking Twilio SMS, an LLM agent and Google Calendar. Four workflows built on MCP cover intake, chat, follow-up and reporting, with the LLM qualifying each lead. A 30-day restaurant pilot logs every lead in Google Sheets to measure after-hours bookings.',tags:['MCP','Twilio','LLM API','Google Calendar','Google Sheets']},
   {t:'Personal AI Agent',k:'orb',x:58,y:42,f:'Jarvis',yr:'2026',stack:'LLM, Gmail and Calendar APIs',d:'An AI agent that cuts daily admin down to two briefings, at 7 am and 9:30 pm, summarising email, shifts and deadlines. It drafts email replies for approval, with a live dashboard and a command box.',tags:['LLM','Gmail API','Google Calendar API','Scheduled tasks']},
   {t:'Advanced Attendance System',k:'aurora',x:20,y:0,f:'University web app',yr:'2026 to now',stack:'Web app, QR codes',d:'A web prototype that replaces paper registers with QR-code check-in, with separate lecturer and admin roles.',tags:['Web app','QR codes','Claude Code']},
   {t:'E-commerce Site',k:'ring',x:34,y:78,f:'Online grocery shop',yr:'2026 to now',stack:'E-commerce, online payments',d:'A live online grocery shop being built for a business in Bangladesh, taking four payment types: cash, card, bKash and Nagad.',tags:['E-commerce','Online payments']},
@@ -380,7 +380,7 @@ const T=[
   ['Languages','arcs',40,60,['Python','NumPy','JavaScript','Java','R','HTML/CSS']],
   ['AI and ML','orb',50,52,['LLM APIs','AI agents','RAG','MCP','Voice AI','K-means','SVM','Linear regression','Weka']],
   ['APIs and integrations','swirl',55,0,['Twilio','Gmail API','Google Calendar','Google Sheets','Google Docs','OpenWeather API','iCal']],
-  ['Developer tools','aurora',30,0,['Claude Code','n8n','Playwright','GitHub Actions','GitHub','Jupyter','pandas','GeoPandas','Microsoft Office']]
+  ['Developer tools','aurora',30,0,['Claude Code','Playwright','GitHub Actions','GitHub','Jupyter','pandas','GeoPandas','Microsoft Office']]
 ];
 document.getElementById('kit').innerHTML=T.map(t=>`<div class="tool"><div class="cov" style="background:${bg(t[1],t[2],t[3])}"></div><h3 class="d">${t[0]}</h3><ul>${t[4].map(s=>`<li>${s}</li>`).join('')}</ul></div>`).join('');
 document.querySelectorAll('.tool .cov').forEach(c=>{c.style.backgroundSize='150% 150%'});
